@@ -1,0 +1,36 @@
+
+name: flutter_application_1
+
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  image_picker: ^1.2.3
+  lottie: ^3.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.13
+  flutter_lints: ^6.0.0
+  analyzer: ^6.4.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/Form icon.json
+
