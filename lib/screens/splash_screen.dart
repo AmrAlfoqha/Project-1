@@ -37,6 +37,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 */
                 Transform.translate(
                   offset: const Offset(35, 0),
+                  // assets/images/empty box3.json
                   child: Lottie.asset('assets/images/Form icon.json'),
                 ),
                 Text(
