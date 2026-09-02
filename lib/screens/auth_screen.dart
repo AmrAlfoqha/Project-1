@@ -31,7 +31,7 @@ backgroundColor: Colors.white,      body: Column(
         children: [
           photo == null
               ? const CircleAvatar(
-                  backgroundColor: Color(0xff121212),
+                  backgroundColor: Color(0xffB4AAAA),
                   radius: 90,
                   child: Icon(
                     Icons.person,

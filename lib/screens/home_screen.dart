@@ -1,45 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/app_string.dart';
+import 'package:flutter_application_1/models/task_model.dart';
 import 'package:flutter_application_1/models/user_model.dart';
+import 'package:flutter_application_1/screens/add_task_screen.dart';
+import 'package:flutter_application_1/widgets/custom_add_task.dart';
 import 'package:flutter_application_1/widgets/date_addtask.dart';
 import 'package:flutter_application_1/widgets/date_container.dart';
 import 'package:flutter_application_1/widgets/home_app_bar.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<String>statusList=["All","Complete","Todo"];
+  int selectedIndexStatus=0;
+  List<TaskModel> tasks=[];
+  @override
   Widget build(BuildContext context) {
-    final box = Hive.box<userModel>(AppString.userBox);
-    final user = box.getAt(0);
+    final user = Hive.box<userModel>(AppString.userBox).get(0);
 
+    if(selectedIndexStatus==0)
+    {
+       tasks=Hive.box<TaskModel>(AppString.taskBox).values.toList();
+    }
+    else if(selectedIndexStatus==1)
+    {
+       
+       tasks=Hive.box<TaskModel>(AppString.taskBox).values.toList().where((e)=>e.status=="Complete").toList();
+    }
+    else
+    {
+       tasks=Hive.box<TaskModel>(AppString.taskBox).values.toList().where((e)=>e.status=="Todo").toList();
+    }
     return Scaffold(
-      appBar: AppBar(
-        title: HomeAppBar(
-          user: user,
-        ),
-      ),
       backgroundColor: Colors.white,
-      body: Column(
-        //mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-           SizedBox(height: 10),
-          DateAddtask(),
-           SizedBox(height: 10),
-           Row(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: ListView(
             children: [
-
-DateContainer(statusText: "21331"),
-           
-DateContainer(statusText: "21331"),
-           
-DateContainer(statusText: "21331"),
-           
-DateContainer(statusText: "21331"),
-           
-            ])
-           ],
+              HomeAppBar(user: user, ),
+              SizedBox(height: 20,),
+              DateAddtask(),
+              
+            ],
+          ),
+        ),
       ),
     );
   }
